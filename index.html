@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Serment à l'Empereur Uuz</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+font-family:Georgia,serif;
+background:url("https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=1600&q=80");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+}
+
+.parchment{
+position:relative;
+background:#f2e3c6;
+padding:40px;
+border-radius:15px;
+max-width:420px;
+text-align:center;
+border:6px solid #8b6a2b;
+box-shadow:0 0 50px black;
+}
+
+h1{
+font-size:22px;
+color:#3b2a15;
+}
+
+.buttons{
+margin-top:30px;
+height:120px;
+position:relative;
+}
+
+button{
+padding:12px 28px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+transition:transform 0.2s;
+}
+
+#yes{
+background:darkgreen;
+color:white;
+}
+
+#no{
+background:darkred;
+color:white;
+position:absolute;
+left:150px;
+}
+
+.result{
+margin-top:20px;
+font-size:22px;
+color:#3b2a15;
+font-weight:bold;
+}
+
+.flame{
+position:absolute;
+font-size:40px;
+animation:flame 1s infinite alternate;
+}
+
+@keyframes flame{
+0%{transform:scale(1)}
+100%{transform:scale(1.3)}
+}
+
+.f1{top:10%;left:10%}
+.f2{top:10%;right:10%}
+.f3{bottom:10%;left:15%}
+.f4{bottom:10%;right:15%}
+
+.crown{
+position:absolute;
+top:5%;
+left:50%;
+transform:translateX(-50%);
+font-size:50px;
+animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translate(-50%,0)}
+50%{transform:translate(-50%,10px)}
+100%{transform:translate(-50%,0)}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="crown">👑</div>
+
+<div class="flame f1">🔥</div>
+<div class="flame f2">🔥</div>
+<div class="flame f3">🔥</div>
+<div class="flame f4">🔥</div>
+
+<div class="parchment">
+
+<h1>
+Prête tu allégeance à l'empereur Uuz et accepte tu d'être son disciple pour l'éternité ?
+</h1>
+
+<div class="buttons">
+<button id="yes">Oui</button>
+<button id="no">Non</button>
+</div>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c6a36c8a4.mp3?filename=medieval-theme-114216.mp3">
+</audio>
+
+<script>
+
+const noButton = document.getElementById("no");
+const yesButton = document.getElementById("yes");
+
+let yesSize = 1;
+let noSize = 1;
+
+function moveButton(){
+
+const width = window.innerWidth - 100;
+const height = window.innerHeight - 100;
+
+const x = Math.random() * width;
+const y = Math.random() * height;
+
+noButton.style.position="fixed";
+noButton.style.left = x + "px";
+noButton.style.top = y + "px";
+
+noSize *= 0.8;
+yesSize *= 1.25;
+
+noButton.style.transform = "scale(" + noSize + ")";
+yesButton.style.transform = "scale(" + yesSize + ")";
+
+}
+
+noButton.addEventListener("mouseover", moveButton);
+noButton.addEventListener("touchstart", moveButton);
+
+document.body.addEventListener("click",()=>{
+document.getElementById("music").play();
+},{once:true});
+
+yesButton.onclick=function(){
+
+document.body.style.background="black";
+
+document.getElementById("result").innerHTML=
+"⚔️ L'EMPEREUR UUZ ACCEPTE TON SERMENT ⚔️<br>Tu es désormais disciple impérial.";
+
+}
+
+</script>
+
+</body>
+  </html>
